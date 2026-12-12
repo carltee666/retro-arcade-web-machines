@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEGAS GOLD 3D — 拉斯维加斯精装 3D 物理推币机</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 20%, #2a1816 0%, #110b0e 58%, #050508 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 10px;
+      box-sizing: border-box;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+  </style>
+</head>
+<body>
+
+<div class="rcp3d-root" id="rcp3d-app" data-initial-credits="50">
+  <style>
+    .rcp3d-root {
+      position: relative;
+      width: 556px;
+      max-width: 100%;
+      border-radius: 26px 26px 16px 16px;
+      padding: 15px 16px 16px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px),
+        linear-gradient(135deg, #f0f4f8 0%, #c1cbd4 14%, #7c8792 34%, #dce4ec 52%, #68737e 74%, #b5c0ca 90%, #49515a 100%);
+      border: 4px solid #e7eef5;
+      box-shadow:
+        0 32px 80px rgba(0, 0, 0, 0.9),
+        0 10px 26px rgba(0, 0, 0, 0.75),
+        inset 0 2px 4px rgba(255, 255, 255, 0.92),
+        inset 0 -5px 12px rgba(15, 20, 26, 0.7),
+        0 0 0 2px #2c3239,
+        0 0 0 6px #b88b35,
+        0 0 0 8px #1a1207;
+      color: #f6ead2;
+      user-select: none;
+      -webkit-user-select: none;
+      box-sizing: border-box;
+      font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.2;
+    }
+    .rcp3d-root *, .rcp3d-root *::before, .rcp3d-root *::after {
+      box-sizing: border-box;
+    }
+
+    /* Corner Brass Slotted Screws */
+    .rcp3d-screw {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff3c4 0%, #cfa040 50%, #5e3e0c 100%);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.75);
+      z-index: 6;
+    }
+    .rcp3d-screw::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 2px; right: 2px; height: 2px;
+      background: #3a2405;
+      transform: translateY(-50%) rotate(30deg);
+    }
+    .rcp3d-screw.tl { top: 9px; left: 9px; }
+    .rcp3d-screw.tr { top: 9px; right: 9px; }
+    .rcp3d-screw.tr::after { transform: translateY(-50%) rotate(-40deg); }
+    .rcp3d-screw.bl { bottom: 9px; left: 9px; }
+    .rcp3d-screw.bl::after { transform: translateY(-50%) rotate(72deg); }
+    .rcp3d-screw.br { bottom: 9px; right: 9px; }
+    .rcp3d-screw.br::after { transform: translateY(-50%) rotate(-18deg); }
+
+    /* Top Las Vegas Marquee Lightbox */
+    .rcp3d-marquee {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 45%, #99171e 0%, #4d070c 70%, #260306 100%);
+      border: 3px solid #d9ab4e;
+      border-radius: 16px 16px 8px 8px;
+      padding: 10px 16px 9px;
+      text-align: center;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.85), 0 4px 10px rgba(0,0,0,0.6);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .rcp3d-marquee::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.03) 38%, transparent 40%);
+      pointer-events: none;
+    }
+    .rcp3d-bulbs {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .rcp3d-bulbs.top { margin-bottom: 5px; }
+    .rcp3d-bulbs.bottom { margin-top: 5px; }
+    .rcp3d-bulb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #7c6230, #382810);
+      border: 1px solid #1e1305;
+      transition: background 0.12s, box-shadow 0.12s;
+    }
+    .rcp3d-bulb.lit {
+      background: radial-gradient(circle at 35% 35%, #fffef2 0%, #ffe078 45%, #e59318 100%);
+      box-shadow: 0 0 8px 2px rgba(255,210,90,0.92), 0 0 16px rgba(255,165,30,0.55);
+    }
+    .rcp3d-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff6cf 0%, #f4c864 48%, #a66c14 54%, #ecc058 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.9));
+    }
+    .rcp3d-subtitle {
+      font-size: 9.5px;
+      letter-spacing: 2.6px;
+      color: #f0cf88;
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Brass-framed 3D Showcase Window */
+    .rcp3d-stage-frame {
+      position: relative;
+      background: linear-gradient(180deg, #e0b65a 0%, #9c6e1c 18%, #5e3e0b 52%, #b5842a 86%, #4a2f06 100%);
+      padding: 6px;
+      border-radius: 12px;
+      border: 2px solid #2b1a04;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.8), inset 0 2px 2px rgba(255,244,200,0.75);
+      margin-bottom: 10px;
+    }
+    .rcp3d-viewport {
+      position: relative;
+      width: 100%;
+      height: 490px;
+      border-radius: 7px;
+      background: #12080a;
+      cursor: crosshair;
+      touch-action: none;
+      overflow: hidden;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+    }
+    .rcp3d-viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .rcp3d-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #14090b;
+      color: #f3d796;
+      font-size: 13px;
+      letter-spacing: 1px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    .rcp3d-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .rcp3d-toast {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      background: rgba(30, 10, 12, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(235, 190, 90, 0.6);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffeaad;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Mechanical Drum Counters Bar */
+    .rcp3d-counters {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .rcp3d-counter-box {
+      background: linear-gradient(180deg, #1b1714 0%, #0b0908 100%);
+      border: 2px solid #9e7426;
+      border-radius: 7px;
+      padding: 4px 6px 5px;
+      text-align: center;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.95), 0 1px 0 rgba(255,255,255,0.55);
+    }
+    .rcp3d-counter-label {
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      color: #d6b267;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+    }
+    .rcp3d-drum-digits {
+      display: inline-flex;
+      gap: 2px;
+      background: #050505;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px solid #3d3326;
+    }
+    .rcp3d-digit {
+      width: 18px;
+      height: 23px;
+      line-height: 23px;
+      font-family: "Courier New", monospace;
+      font-size: 16px;
+      font-weight: 900;
+      color: #faf2dc;
+      background: linear-gradient(180deg, #141414 0%, #2c2c2c 48%, #101010 52%, #222 100%);
+      border-radius: 2px;
+      box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), inset 0 -2px 3px rgba(0,0,0,0.9);
+    }
+    .rcp3d-counter-box.win .rcp3d-digit { color: #ffd454; }
+
+    /* Crimson & Brass Control Deck */
+    .rcp3d-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #4b2f12 0%, #241507 100%);
+      border: 2px solid #b58832;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.75), 0 1px 0 rgba(255,255,255,0.55);
+    }
+    .rcp3d-btn {
+      flex: 1;
+      border: 2px solid #e6be67;
+      border-radius: 7px;
+      padding: 9px 6px;
+      margin: 0;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #fff7df;
+      cursor: pointer;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      background: linear-gradient(180deg, #c9282e 0%, #871217 52%, #54080c 100%);
+      box-shadow: 0 4px 0 #330406, 0 6px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.45);
+      transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+      white-space: nowrap;
+    }
+    .rcp3d-btn:hover { filter: brightness(1.12); }
+    .rcp3d-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #330406; }
+    .rcp3d-btn.brass {
+      background: linear-gradient(180deg, #edd078 0%, #b58222 52%, #754f0b 100%);
+      box-shadow: 0 4px 0 #3d2604, 0 6px 10px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,252,220,0.75);
+      color: #241403;
+      text-shadow: 0 1px 0 rgba(255,245,205,0.55);
+    }
+    .rcp3d-btn.brass:active { box-shadow: 0 1px 0 #3d2604; }
+    .rcp3d-btn.icon {
+      flex: 0 0 40px;
+      padding: 9px 0;
+      background: linear-gradient(180deg, #646e78 0%, #373d44 100%);
+      border-color: #cbd4dd;
+      box-shadow: 0 4px 0 #1c2024, 0 6px 10px rgba(0,0,0,0.6);
+      font-size: 13px;
+    }
+
+    @media (max-width: 560px) {
+      .rcp3d-viewport { height: 400px; }
+      .rcp3d-title { font-size: 21px; }
+    }
+  </style>
+
+  <span class="rcp3d-screw tl"></span>
+  <span class="rcp3d-screw tr"></span>
+  <span class="rcp3d-screw bl"></span>
+  <span class="rcp3d-screw br"></span>
+
+  <div class="rcp3d-marquee">
+    <div class="rcp3d-bulbs top" data-bulbs="top"></div>
+    <h2 class="rcp3d-title">★ VEGAS GOLD 3D ★</h2>
+    <div class="rcp3d-subtitle">Deluxe Mechanical Coin Pusher • Est. 1968</div>
+    <div class="rcp3d-bulbs bottom" data-bulbs="bottom"></div>
+  </div>
+
+  <div class="rcp3d-stage-frame">
+    <div class="rcp3d-viewport" id="rcp3d-viewport">
+      <div class="rcp3d-loading" id="rcp3d-loading">正在初始化 3D 金属物理引擎…</div>
+      <div class="rcp3d-toast" id="rcp3d-toast">左右移动鼠标瞄准，点击画面或按空格投币</div>
+    </div>
+  </div>
+
+  <div class="rcp3d-counters">
+    <div class="rcp3d-counter-box">
+      <div class="rcp3d-counter-label">Coins</div>
+      <div class="rcp3d-drum-digits" id="rcp3d-credits-digits"></div>
+    </div>
+    <div class="rcp3d-counter-box">
+      <div class="rcp3d-counter-label">Dropped</div>
+      <div class="rcp3d-drum-digits" id="rcp3d-dropped-digits"></div>
+    </div>
+    <div class="rcp3d-counter-box win">
+      <div class="rcp3d-counter-label">Won</div>
+      <div class="rcp3d-drum-digits" id="rcp3d-won-digits"></div>
+    </div>
+  </div>
+
+  <div class="rcp3d-controls">
+    <button type="button" class="rcp3d-btn brass" id="rcp3d-btn-drop">投币 ×1</button>
+    <button type="button" class="rcp3d-btn" id="rcp3d-btn-burst">连投 ×3</button>
+    <button type="button" class="rcp3d-btn brass" id="rcp3d-btn-refill">补币 +20</button>
+    <button type="button" class="rcp3d-btn icon" id="rcp3d-btn-reset" title="重置3D硬币堆">↺</button>
+    <button type="button" class="rcp3d-btn icon" id="rcp3d-btn-sound" title="开关金属音效">🔊</button>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from "https://esm.sh/three@0.160.0";
+import { RoomEnvironment } from "https://esm.sh/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
+import * as CANNON from "https://esm.sh/cannon-es@0.20.0";
+
+(function () {
+  const root = document.getElementById("rcp3d-app");
+  if (!root || root.dataset.initialized === "1") return;
+  root.dataset.initialized = "1";
+
+  const viewport = document.getElementById("rcp3d-viewport");
+  const loadingEl = document.getElementById("rcp3d-loading");
+  const toastEl = document.getElementById("rcp3d-toast");
+
+  let credits = parseInt(root.dataset.initialCredits || "50", 10);
+  let droppedCount = 0;
+  let wonCount = 0;
+
+  function renderDigits(id, val, n) {
+    const el = document.getElementById(id);
+    const s = String(Math.max(0, Math.min(val, Math.pow(10, n) - 1))).padStart(n, "0");
+    el.innerHTML = s.split("").map(ch => `<span class="rcp3d-digit">${ch}</span>`).join("");
+  }
+  function syncUI() {
+    renderDigits("rcp3d-credits-digits", credits, 4);
+    renderDigits("rcp3d-dropped-digits", droppedCount, 4);
+    renderDigits("rcp3d-won-digits", wonCount, 4);
+  }
+  syncUI();
+
+  /* Marquee bulbs */
+  const marqueeBulbs = [];
+  root.querySelectorAll(".rcp3d-bulbs").forEach(row => {
+    for (let i = 0; i < 13; i++) {
+      const b = document.createElement("span");
+      b.className = "rcp3d-bulb";
+      row.appendChild(b);
+      marqueeBulbs.push(b);
+    }
+  });
+  let bulbTick = 0;
+  let winFlashTimer = 0;
+
+  /* ==================== 1. WEB AUDIO REALISTIC METAL COLLISION ==================== */
+  class MetalAudio {
+    constructor() { this.ctx = null; this.muted = false; this.lastClink = 0; }
+    ensure() {
+      if (this.muted) return null;
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      return this.ctx;
+    }
+    clink(speed) {
+      const nowMs = performance.now();
+      if (nowMs - this.lastClink < 38) return;
+      const c = this.ensure(); if (!c) return;
+      this.lastClink = nowMs;
+      const t = c.currentTime;
+      const vol = Math.min(0.09, Math.max(0.012, speed * 0.012));
+      const base = 2600 + Math.random() * 1100;
+      [base, base * 1.41].forEach((f, idx) => {
+        const osc = c.createOscillator(), g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(vol / (idx + 1), t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.09);
+        osc.connect(g).connect(c.destination);
+        osc.start(t); osc.stop(t + 0.1);
+      });
+    }
+    win(value) {
+      const c = this.ensure(); if (!c) return;
+      const t = c.currentTime;
+      const notes = value >= 5 ? [1568, 2093, 2637, 3136] : [1760, 2349];
+      notes.forEach((f, i) => {
+        const osc = c.createOscillator(), g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, t + i * 0.055);
+        g.gain.setValueAtTime(0.11, t + i * 0.055);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + i * 0.055 + 0.24);
+        osc.connect(g).connect(c.destination);
+        osc.start(t + i * 0.055); osc.stop(t + i * 0.055 + 0.26);
+      });
+    }
+  }
+  const sfx = new MetalAudio();
+
+  /* ==================== 2. THREE.JS DELUXE CASINO SCENE ==================== */
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x16090c);
+  scene.fog = new THREE.Fog(0x16090c, 16, 30);
+
+  const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.1, 60);
+  camera.position.set(0, 8.6, 10.6);
+  camera.lookAt(0, 0.35, 0.45);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  viewport.appendChild(renderer.domElement);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  scene.add(new THREE.HemisphereLight(0xffe8c8, 0x301410, 0.72));
+
+  const keyLight = new THREE.SpotLight(0xfff1d6, 56, 30, Math.PI / 3.4, 0.45, 1.4);
+  keyLight.position.set(2.2, 11.8, 6.4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(512, 512);
+  keyLight.shadow.camera.near = 2;
+  keyLight.shadow.camera.far = 22;
+  keyLight.shadow.bias = -0.0008;
+  scene.add(keyLight);
+
+  // Warm Vegas Gold & Ruby Casino Accent Lights
+  const warmLeft = new THREE.PointLight(0xffb84d, 16, 15);
+  warmLeft.position.set(-4.8, 4.4, 1.8);
+  scene.add(warmLeft);
+
+  const rubyRight = new THREE.PointLight(0xff3848, 14, 15);
+  rubyRight.position.set(4.8, 4.4, 1.8);
+  scene.add(rubyRight);
+
+  /* ==================== 3. PROCEDURAL LUXURY TEXTURES ==================== */
+  function createBackboardTexture() {
+    const c = document.createElement("canvas");
+    c.width = 512; c.height = 280;
+    const g = c.getContext("2d");
+
+    // Deep velvet crimson radial background
+    const bg = g.createRadialGradient(256, 145, 20, 256, 145, 290);
+    bg.addColorStop(0, "#a81820");
+    bg.addColorStop(0.55, "#5e0b11");
+    bg.addColorStop(1, "#260306");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 512, 280);
+
+    // Vintage Art Deco Golden Sunburst Rays
+    g.save();
+    g.translate(256, 150);
+    for (let i = 0; i < 24; i++) {
+      g.rotate((Math.PI * 2) / 24);
+      g.fillStyle = i % 2 === 0 ? "rgba(255, 210, 100, 0.11)" : "rgba(0, 0, 0, 0.08)";
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-14, -320);
+      g.lineTo(14, -320);
+      g.closePath();
+      g.fill();
+    }
+    g.restore();
+
+    // Ornate Gold Art Deco Double Frame
+    g.strokeStyle = "#e6b84c";
+    g.lineWidth = 6;
+    g.strokeRect(14, 14, 484, 252);
+    g.strokeStyle = "rgba(255, 236, 170, 0.55)";
+    g.lineWidth = 2;
+    g.strokeRect(24, 24, 464, 232);
+
+    // Center Neon Emblem
+    g.fillStyle = "rgba(255, 224, 130, 0.16)";
+    g.beginPath();
+    g.ellipse(256, 76, 172, 34, 0, 0, Math.PI * 2);
+    g.fill();
+
+    g.font = "900 34px Georgia, serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillStyle = "#2b0507";
+    g.fillText("★ JACKPOT PUSHER ★", 258, 78);
+    const txtGrad = g.createLinearGradient(0, 55, 0, 96);
+    txtGrad.addColorStop(0, "#fff8d4");
+    txtGrad.addColorStop(0.5, "#f5c451");
+    txtGrad.addColorStop(1, "#b57412");
+    g.fillStyle = txtGrad;
+    g.fillText("★ JACKPOT PUSHER ★", 256, 76);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  function createDeckFeltTexture() {
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const g = c.getContext("2d");
+    // Royal Emerald-Teal Casino Table Felt with subtle gold diamond inlay
+    const bg = g.createLinearGradient(0, 0, 0, 256);
+    bg.addColorStop(0, "#0b3b2c");
+    bg.addColorStop(0.5, "#0e4d39");
+    bg.addColorStop(1, "#082d22");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 256, 256);
+
+    g.strokeStyle = "rgba(230, 190, 90, 0.14)";
+    g.lineWidth = 1.5;
+    const step = 32;
+    for (let y = 0; y < 256; y += step) {
+      for (let x = 0; x < 256; x += step) {
+        g.beginPath();
+        g.moveTo(x + step / 2, y);
+        g.lineTo(x + step, y + step / 2);
+        g.lineTo(x + step / 2, y + step);
+        g.lineTo(x, y + step / 2);
+        g.closePath();
+        g.stroke();
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(2, 2);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function createCoinTextures(isBig) {
+    const size = 256;
+    const c = document.createElement("canvas");
+    c.width = size; c.height = size;
+    const g = c.getContext("2d");
+
+    const rad = g.createRadialGradient(size * 0.42, size * 0.4, 8, size / 2, size / 2, size / 2);
+    if (isBig) {
+      rad.addColorStop(0, "#fff8d4");
+      rad.addColorStop(0.55, "#f2b838");
+      rad.addColorStop(0.88, "#c27d12");
+      rad.addColorStop(1, "#7d4b06");
+    } else {
+      rad.addColorStop(0, "#fff4c7");
+      rad.addColorStop(0.55, "#dfb044");
+      rad.addColorStop(0.88, "#a6751b");
+      rad.addColorStop(1, "#66430a");
+    }
+    g.fillStyle = rad;
+    g.fillRect(0, 0, size, size);
+
+    g.strokeStyle = isBig ? "#fff3b0" : "#f7dc8d";
+    g.lineWidth = 10;
+    g.beginPath(); g.arc(size / 2, size / 2, size * 0.44, 0, Math.PI * 2); g.stroke();
+
+    g.strokeStyle = "rgba(85, 50, 5, 0.55)";
+    g.lineWidth = 5;
+    g.beginPath(); g.arc(size / 2, size / 2, size * 0.36, 0, Math.PI * 2); g.stroke();
+
+    g.fillStyle = "rgba(95, 56, 6, 0.72)";
+    g.font = `900 ${isBig ? 74 : 82}px Georgia, serif`;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(isBig ? "★5" : "★", size / 2, size / 2 + 4);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  const goldTex = createCoinTextures(false);
+  const bigGoldTex = createCoinTextures(true);
+
+  const coinSideMat = new THREE.MeshStandardMaterial({ color: 0xd9a12b, metalness: 0.94, roughness: 0.24 });
+  const coinFaceMat = new THREE.MeshStandardMaterial({ map: goldTex, bumpMap: goldTex, bumpScale: 0.015, metalness: 0.88, roughness: 0.24 });
+  const bigCoinSideMat = new THREE.MeshStandardMaterial({ color: 0xffc642, metalness: 0.96, roughness: 0.18 });
+  const bigCoinFaceMat = new THREE.MeshStandardMaterial({ map: bigGoldTex, bumpMap: bigGoldTex, bumpScale: 0.02, metalness: 0.9, roughness: 0.2 });
+
+  const COIN_R = 0.44, COIN_H = 0.115, BIG_R = 0.56, BIG_H = 0.145;
+  const MAX_STD_COINS = 84;
+  const MAX_BIG_COINS = 6;
+  const coinGeo = new THREE.CylinderGeometry(COIN_R, COIN_R, COIN_H, 20);
+  const bigCoinGeo = new THREE.CylinderGeometry(BIG_R, BIG_R, BIG_H, 24);
+
+  // GPU InstancedMesh: renders ALL coins in just 2 draw calls instead of 100+!
+  const stdInstancedMesh = new THREE.InstancedMesh(coinGeo, [coinSideMat, coinFaceMat, coinFaceMat], MAX_STD_COINS);
+  stdInstancedMesh.castShadow = true;
+  stdInstancedMesh.receiveShadow = true;
+  stdInstancedMesh.count = 0;
+  stdInstancedMesh.frustumCulled = false;
+  scene.add(stdInstancedMesh);
+
+  const bigInstancedMesh = new THREE.InstancedMesh(bigCoinGeo, [bigCoinSideMat, bigCoinFaceMat, bigCoinFaceMat], MAX_BIG_COINS);
+  bigInstancedMesh.castShadow = true;
+  bigInstancedMesh.receiveShadow = true;
+  bigInstancedMesh.count = 0;
+  bigInstancedMesh.frustumCulled = false;
+  scene.add(bigInstancedMesh);
+
+  const dummyObj = new THREE.Object3D();
+
+  // Shared 8-segment Cylinder physics shapes (3x faster SAT collision than 14-seg, zero visual difference)
+  const sharedCoinShape = new CANNON.Cylinder(COIN_R, COIN_R, COIN_H, 8);
+  const sharedBigShape = new CANNON.Cylinder(BIG_R, BIG_R, BIG_H, 8);
+
+  /* ==================== 4. CANNON-ES 3D RIGID BODY WORLD ==================== */
+  const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -24, 0), allowSleep: true });
+  world.broadphase = new CANNON.SAPBroadphase(world);
+  world.solver.iterations = 6;
+
+  const matCoin = new CANNON.Material("coin");
+  const matDeck = new CANNON.Material("deck");
+  const matPusher = new CANNON.Material("pusher");
+
+  world.addContactMaterial(new CANNON.ContactMaterial(matCoin, matCoin, {
+    friction: 0.30, restitution: 0.10, contactEquationStiffness: 1e7, contactEquationRelaxation: 3
+  }));
+  world.addContactMaterial(new CANNON.ContactMaterial(matCoin, matDeck, {
+    friction: 0.34, restitution: 0.08, contactEquationStiffness: 1e7, contactEquationRelaxation: 3
+  }));
+  world.addContactMaterial(new CANNON.ContactMaterial(matCoin, matPusher, {
+    friction: 0.95, restitution: 0.05, contactEquationStiffness: 1e7, contactEquationRelaxation: 3,
+    frictionEquationStiffness: 1e7, frictionEquationRelaxation: 3
+  }));
+
+  /* ==================== 5. DELUXE 3D CABINET ARCHITECTURE ==================== */
+  const DECK_W = 6.2, DECK_D = 6.6, PUSHER_H = 0.72, PUSHER_D = 4.2;
+  const PUSHER_Z_MIN = -3.65, PUSHER_Z_MAX = -1.75, BACK_WALL_Z = -2.25;
+
+  const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe6edf4, metalness: 0.94, roughness: 0.16 });
+  const crimsonCabinetMat = new THREE.MeshStandardMaterial({ color: 0x7a1218, metalness: 0.45, roughness: 0.32 });
+  const brassMat = new THREE.MeshStandardMaterial({ color: 0xdfa93e, metalness: 0.92, roughness: 0.22 });
+  const deckFeltMat = new THREE.MeshStandardMaterial({ map: createDeckFeltTexture(), metalness: 0.18, roughness: 0.58 });
+  const backboardMat = new THREE.MeshStandardMaterial({ map: createBackboardTexture(), metalness: 0.25, roughness: 0.42 });
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xfff4d8, transparent: true, opacity: 0.12, roughness: 0.08, metalness: 0.05, depthWrite: false
+  });
+
+  function addStaticBox(w, h, d, x, y, z, material, physMat = matDeck, visible = true) {
+    let mesh = null;
+    if (visible) {
+      mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+      mesh.position.set(x, y, z);
+      mesh.receiveShadow = true;
+      mesh.castShadow = true;
+      scene.add(mesh);
+    }
+    const body = new CANNON.Body({
+      type: CANNON.Body.STATIC, material: physMat,
+      shape: new CANNON.Box(new CANNON.Vec3(w / 2, h / 2, d / 2)),
+      position: new CANNON.Vec3(x, y, z)
+    });
+    world.addBody(body);
+    return { mesh, body };
+  }
+
+  // 5.1 Royal Emerald-Gold Lower Main Playfield Deck
+  addStaticBox(DECK_W, 0.6, DECK_D, 0, -0.3, 0, deckFeltMat, matDeck);
+
+  // Decorative Brass Front Payout Lip & Chrome Rail Accent
+  const frontLip = new THREE.Mesh(new THREE.BoxGeometry(DECK_W + 0.12, 0.16, 0.14), brassMat);
+  frontLip.position.set(0, -0.06, DECK_D / 2 + 0.03);
+  scene.add(frontLip);
+
+  // 5.2 Upper Fixed Back Wall with Art Deco Sunburst Marquee Panel
+  addStaticBox(DECK_W + 0.4, 3.8, 0.35, 0, PUSHER_H + 1.92, BACK_WALL_Z - 0.18, crimsonCabinetMat, matDeck);
+  const backArtPanel = new THREE.Mesh(new THREE.PlaneGeometry(DECK_W - 0.06, 3.25), backboardMat);
+  backArtPanel.position.set(0, PUSHER_H + 1.66, BACK_WALL_Z + 0.02);
+  backArtPanel.receiveShadow = true;
+  scene.add(backArtPanel);
+
+  // Polished Brass Pegs on Backboard
+  const pegGeo = new THREE.CylinderGeometry(0.11, 0.11, 0.35, 16);
+  [-1.8, -0.6, 0.6, 1.8, -1.2, 0, 1.2].forEach((px, idx) => {
+    const py = idx < 4 ? 2.42 : 1.68, pz = BACK_WALL_Z + 0.18;
+    const peg = new THREE.Mesh(pegGeo, brassMat);
+    peg.rotation.x = Math.PI / 2; peg.position.set(px, py, pz); peg.castShadow = true;
+    scene.add(peg);
+    world.addBody(new CANNON.Body({
+      type: CANNON.Body.STATIC, material: matDeck,
+      shape: new CANNON.Sphere(0.13), position: new CANNON.Vec3(px, py, pz)
+    }));
+  });
+
+  // 5.3 Crimson Lacquer & Brass Trimmed Side Walls
+  addStaticBox(0.38, 3.5, 4.4, -DECK_W / 2 - 0.19, 1.45, -1.1, crimsonCabinetMat, matDeck);
+  addStaticBox(0.38, 3.5, 4.4,  DECK_W / 2 + 0.19, 1.45, -1.1, crimsonCabinetMat, matDeck);
+
+  // Brass Pillar Trims & 3D Glowing Chase Bulbs along Side Columns!
+  const sideBulbs3D = [];
+  const bulbGeo3D = new THREE.SphereGeometry(0.085, 12, 12);
+  [-1, 1].forEach(side => {
+    const xCol = side * (DECK_W / 2 + 0.19);
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.56, 0.16), brassMat);
+    pillar.position.set(xCol, 1.45, 1.12);
+    scene.add(pillar);
+
+    // Top horizontal brass cap along side wall
+    const topCap = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.12, 4.5), brassMat);
+    topCap.position.set(xCol, 3.24, -1.1);
+    scene.add(topCap);
+
+    // 6 glowing bulbs up each front brass column
+    for (let k = 0; k < 6; k++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0xffe49c, emissive: 0xffb833, emissiveIntensity: 1.4, roughness: 0.2
+      });
+      const bMesh = new THREE.Mesh(bulbGeo3D, mat);
+      bMesh.position.set(xCol, 0.35 + k * 0.54, 1.24);
+      scene.add(bMesh);
+      sideBulbs3D.push({ mesh: bMesh, mat, idx: k + (side > 0 ? 1 : 0) });
+    }
+  });
+
+  // Low brass side lips near front gutters
+  addStaticBox(0.14, 0.08, 2.2, -DECK_W / 2 - 0.07, 0.02, 2.2, brassMat, matDeck);
+  addStaticBox(0.14, 0.08, 2.2,  DECK_W / 2 + 0.07, 0.02, 2.2, brassMat, matDeck);
+
+  // Outer showcase glass panels
+  const leftGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 3.6, 3.0), glassMat);
+  leftGlass.position.set(-DECK_W / 2 - 0.85, 1.4, 1.9);
+  scene.add(leftGlass);
+  const rightGlass = leftGlass.clone();
+  rightGlass.position.x = DECK_W / 2 + 0.85;
+  scene.add(rightGlass);
+
+  // 5.4 Reciprocating Chrome & Gold 3D Pusher Shelf
+  const pusherMesh = new THREE.Mesh(new THREE.BoxGeometry(DECK_W - 0.04, PUSHER_H, PUSHER_D), chromeMat);
+  pusherMesh.castShadow = true;
+  pusherMesh.receiveShadow = true;
+  scene.add(pusherMesh);
+
+  // Ornate Crimson & Brass Front Bumper on Pusher Face
+  const pusherTopBrass = new THREE.Mesh(new THREE.BoxGeometry(DECK_W - 0.02, 0.13, 0.07), brassMat);
+  pusherTopBrass.position.set(0, PUSHER_H / 2 - 0.065, PUSHER_D / 2 + 0.015);
+  pusherMesh.add(pusherTopBrass);
+  const pusherMidRed = new THREE.Mesh(new THREE.BoxGeometry(DECK_W - 0.02, 0.22, 0.05), crimsonCabinetMat);
+  pusherMidRed.position.set(0, 0, PUSHER_D / 2 + 0.01);
+  pusherMesh.add(pusherMidRed);
+  const pusherBotBrass = new THREE.Mesh(new THREE.BoxGeometry(DECK_W - 0.02, 0.1, 0.07), brassMat);
+  pusherBotBrass.position.set(0, -PUSHER_H / 2 + 0.06, PUSHER_D / 2 + 0.015);
+  pusherMesh.add(pusherBotBrass);
+
+  const pusherBody = new CANNON.Body({
+    type: CANNON.Body.KINEMATIC, material: matPusher,
+    shape: new CANNON.Box(new CANNON.Vec3((DECK_W - 0.04) / 2, PUSHER_H / 2, PUSHER_D / 2)),
+    position: new CANNON.Vec3(0, PUSHER_H / 2 + 0.005, PUSHER_Z_MIN)
+  });
+  world.addBody(pusherBody);
+
+  // 5.5 Top Sliding Chrome & Crimson-Gold Coin Dropper
+  const railBar = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, DECK_W + 0.4, 16), chromeMat);
+  railBar.rotation.z = Math.PI / 2;
+  railBar.position.set(0, 3.65, BACK_WALL_Z + 0.42);
+  scene.add(railBar);
+
+  const chuteGroup = new THREE.Group();
+  const chuteBox = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.56, 0.46), crimsonCabinetMat);
+  chuteBox.castShadow = true;
+  chuteGroup.add(chuteBox);
+  const chuteTrim = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.14, 0.5), brassMat);
+  chuteTrim.position.y = 0.22;
+  chuteGroup.add(chuteTrim);
+  const chuteArrow = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.3, 4), new THREE.MeshStandardMaterial({
+    color: 0xffd054, emissive: 0x995a00, emissiveIntensity: 0.7, roughness: 0.25, metalness: 0.6
+  }));
+  chuteArrow.rotation.x = Math.PI;
+  chuteArrow.position.set(0, -0.44, 0.08);
+  chuteGroup.add(chuteArrow);
+  chuteGroup.position.set(0, 3.65, BACK_WALL_Z + 0.42);
+  scene.add(chuteGroup);
+
+  /* Sync 2D Marquee Bulbs + 3D Side Column Bulbs */
+  setInterval(() => {
+    bulbTick++;
+    marqueeBulbs.forEach((b, i) => {
+      if (winFlashTimer > 0) b.classList.toggle("lit", (i + bulbTick) % 2 === 0);
+      else b.classList.toggle("lit", i % 2 === bulbTick % 2);
+    });
+    sideBulbs3D.forEach((item) => {
+      const lit = winFlashTimer > 0 ? ((item.idx + bulbTick) % 2 === 0) : ((item.idx + bulbTick) % 3 !== 0);
+      item.mat.emissiveIntensity = lit ? (winFlashTimer > 0 ? 2.6 : 1.5) : 0.15;
+    });
+    if (winFlashTimer > 0) winFlashTimer--;
+  }, 185);
+
+  /* ==================== 6. COIN MANAGEMENT & 3D SEEDING ==================== */
+  const activeCoins = [];
+
+  function removeCoinAt(idx) {
+    const c = activeCoins[idx];
+    world.removeBody(c.body);
+    activeCoins.splice(idx, 1);
+  }
+
+  function spawnCoin(x, y, z, value = 1, verticalDrop = false) {
+    const isBig = value >= 5;
+    // Enforce smooth performance cap by recycling oldest standard coin if crowded
+    if (!isBig) {
+      let stdCount = 0, oldestStdIdx = -1;
+      for (let i = 0; i < activeCoins.length; i++) {
+        if (activeCoins[i].value < 5) {
+          stdCount++;
+          if (oldestStdIdx === -1) oldestStdIdx = i;
+        }
+      }
+      if (stdCount >= MAX_STD_COINS && oldestStdIdx !== -1) {
+        removeCoinAt(oldestStdIdx);
+      }
+    }
+
+    const body = new CANNON.Body({
+      mass: isBig ? 2.4 : 1.0,
+      material: matCoin,
+      shape: isBig ? sharedBigShape : sharedCoinShape,
+      position: new CANNON.Vec3(x, y, z),
+      linearDamping: 0.1,
+      angularDamping: 0.28,
+      sleepSpeedLimit: 0.12,
+      sleepTimeLimit: 0.65
+    });
+
+    if (verticalDrop) {
+      body.quaternion.setFromEuler(Math.PI / 2, 0, (Math.random() - 0.5) * 0.2);
+      body.velocity.set((Math.random() - 0.5) * 0.4, -2.5, 0.45);
+    } else {
+      body.quaternion.setFromEuler(0, Math.random() * Math.PI * 2, 0);
+    }
+
+    body.addEventListener("collide", (ev) => {
+      const impact = Math.abs(ev.contact.getImpactVelocityAlongNormal());
+      if (impact > 1.45) sfx.clink(impact);
+    });
+
+    world.addBody(body);
+    activeCoins.push({ body, value });
+  }
+
+  function seedMachine() {
+    while (activeCoins.length) {
+      removeCoinAt(activeCoins.length - 1);
+    }
+    for (let row = 0; row < 4; row++) {
+      for (let col = 0; col < 6; col++) {
+        spawnCoin(
+          -2.45 + col * 0.98 + (Math.random() - 0.5) * 0.16,
+          0.08 + (row % 2) * 0.02,
+          0.55 + row * 0.82 + (Math.random() - 0.5) * 0.12,
+          (row === 2 && (col === 1 || col === 4)) ? 5 : 1,
+          false
+        );
+      }
+    }
+    for (let i = 0; i < 20; i++) {
+      spawnCoin((Math.random() - 0.5) * 5.0, 0.25 + (i % 3) * 0.14, 0.65 + Math.random() * 2.35, i === 7 ? 5 : 1, false);
+    }
+    for (let i = 0; i < 12; i++) {
+      spawnCoin((Math.random() - 0.5) * 4.8, PUSHER_H + 0.1 + (i % 2) * 0.14, -1.95 + Math.random() * 1.1, 1, false);
+    }
+  }
+  seedMachine();
+
+  /* ==================== 7. CONTROLS ==================== */
+  let chuteX = 0, pointerAiming = false, autoSweep = 0, pusherPhase = 0;
+
+  function dropCoin(xPos) {
+    if (credits <= 0) { toastEl.textContent = "代币不足！点击下方「补币 +20」继续投币"; return false; }
+    credits--; droppedCount++; syncUI();
+    spawnCoin(Math.max(-2.55, Math.min(2.55, xPos)), 3.25, BACK_WALL_Z + 0.42, 1, true);
+    sfx.clink(3.5);
+    return true;
+  }
+  function updateAim(e) {
+    const rect = viewport.getBoundingClientRect();
+    chuteX = Math.max(-2.55, Math.min(2.55, (((e.clientX - rect.left) / rect.width) * 2 - 1) * 2.9));
+  }
+
+  viewport.addEventListener("pointerenter", () => { pointerAiming = true; });
+  viewport.addEventListener("pointerleave", () => { pointerAiming = false; });
+  viewport.addEventListener("pointermove", (e) => { pointerAiming = true; updateAim(e); });
+  viewport.addEventListener("pointerdown", (e) => { pointerAiming = true; updateAim(e); dropCoin(chuteX); });
+
+  document.getElementById("rcp3d-btn-drop").addEventListener("click", () => dropCoin(chuteX));
+  document.getElementById("rcp3d-btn-burst").addEventListener("click", () => {
+    for (let i = 0; i < 3; i++) setTimeout(() => dropCoin(chuteX + (i - 1) * 0.52), i * 160);
+  });
+  document.getElementById("rcp3d-btn-refill").addEventListener("click", () => {
+    credits += 20; syncUI(); sfx.win(1); toastEl.textContent = "已补充 +20 枚复古金币！";
+  });
+  document.getElementById("rcp3d-btn-reset").addEventListener("click", () => {
+    seedMachine(); toastEl.textContent = "3D 硬币堆已重新码放！";
+  });
+  const soundBtn = document.getElementById("rcp3d-btn-sound");
+  soundBtn.addEventListener("click", () => { sfx.muted = !sfx.muted; soundBtn.textContent = sfx.muted ? "🔇" : "🔊"; });
+
+  window.addEventListener("keydown", (e) => {
+    if (document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "TEXTAREA") return;
+    if (e.code === "Space" && !e.repeat) { e.preventDefault(); dropCoin(chuteX); }
+    else if (e.code === "ArrowLeft") { pointerAiming = true; chuteX = Math.max(-2.55, chuteX - 0.35); }
+    else if (e.code === "ArrowRight") { pointerAiming = true; chuteX = Math.min(2.55, chuteX + 0.35); }
+  });
+  window.addEventListener("resize", () => {
+    const w = viewport.clientWidth, h = viewport.clientHeight; if (!w || !h) return;
+    camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+  });
+
+  /* ==================== 8. FIXED-TIMESTEP SIMULATION ==================== */
+  const FIXED_DT = 1 / 60;
+  let lastTime = performance.now(), accumulator = 0;
+  loadingEl.classList.add("hidden");
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const frameDt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now; accumulator += frameDt;
+
+    if (!pointerAiming) { autoSweep += frameDt * 0.9; chuteX = Math.sin(autoSweep) * 2.25; }
+    chuteGroup.position.x = chuteX;
+
+    // Cap max substeps per frame to 2 to prevent frame-rate death spiral
+    let steps = 0;
+    while (accumulator >= FIXED_DT && steps < 2) {
+      const prevZ = pusherBody.position.z;
+      pusherPhase += FIXED_DT * 1.75;
+      const targetZ = PUSHER_Z_MIN + (PUSHER_Z_MAX - PUSHER_Z_MIN) * (0.5 - 0.5 * Math.cos(pusherPhase));
+      const vz = (targetZ - prevZ) / FIXED_DT;
+      pusherBody.velocity.set(0, 0, vz);
+
+      const pusherTopY = PUSHER_H + 0.005, pusherFrontZ = prevZ + PUSHER_D / 2, dz = targetZ - prevZ;
+      for (let i = 0; i < activeCoins.length; i++) {
+        const b = activeCoins[i].body;
+        // Wake coins near pusher front so sleeping coins always react immediately
+        if (b.sleepState !== 0 && b.position.z < pusherFrontZ + 1.2) {
+          b.wakeUp();
+        }
+        if (b.position.y >= pusherTopY - 0.02 && b.position.y <= pusherTopY + 0.32 && b.position.z < pusherFrontZ - 0.04 && b.position.z > BACK_WALL_Z + 0.05 && Math.abs(b.velocity.y) < 0.8) {
+          if (!(dz < 0 && b.position.z <= BACK_WALL_Z + COIN_R + 0.08)) {
+            b.wakeUp();
+            b.position.z += dz;
+            b.velocity.z = vz;
+          }
+        }
+      }
+      world.step(FIXED_DT);
+      accumulator -= FIXED_DT;
+      steps++;
+    }
+    if (accumulator > FIXED_DT * 2) accumulator = 0;
+
+    pusherMesh.position.copy(pusherBody.position);
+
+    // Batch update InstancedMesh transforms (only 2 GPU draw calls total!)
+    let stdIdx = 0, bigIdx = 0;
+    for (let i = activeCoins.length - 1; i >= 0; i--) {
+      const c = activeCoins[i];
+      if (c.body.position.y < -1.8) {
+        if (c.body.position.z > DECK_D / 2 - 0.35 && Math.abs(c.body.position.x) < DECK_W / 2 + 0.25) {
+          credits += c.value; wonCount += c.value; winFlashTimer = 10; syncUI(); sfx.win(c.value);
+          toastEl.textContent = c.value >= 5 ? `推落 5 倍特大金章！赢得 +${c.value} 币！` : `清脆落盘！赢得 +${c.value} 币！`;
+        }
+        removeCoinAt(i);
+        continue;
+      }
+      dummyObj.position.copy(c.body.position);
+      dummyObj.quaternion.copy(c.body.quaternion);
+      dummyObj.updateMatrix();
+      if (c.value >= 5) {
+        if (bigIdx < MAX_BIG_COINS) bigInstancedMesh.setMatrixAt(bigIdx++, dummyObj.matrix);
+      } else {
+        if (stdIdx < MAX_STD_COINS) stdInstancedMesh.setMatrixAt(stdIdx++, dummyObj.matrix);
+      }
+    }
+    stdInstancedMesh.count = stdIdx;
+    bigInstancedMesh.count = bigIdx;
+    stdInstancedMesh.instanceMatrix.needsUpdate = true;
+    bigInstancedMesh.instanceMatrix.needsUpdate = true;
+
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>

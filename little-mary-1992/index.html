@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>超级小玛莉 SUPER MARY • 24-SLOT</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: #030e0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+:host, #sm92-host {
+  all: initial;
+  display: block;
+  width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sm-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 8px;
+  background: transparent;
+}
+
+.sm-cabinet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #124635 0%, #07261c 58%, #041610 100%);
+  border-radius: 22px;
+  padding: 14px 16px 16px;
+  border: 2px solid #d4af37;
+  box-shadow:
+    0 0 0 1px rgba(255, 232, 156, 0.25) inset,
+    0 0 0 5px #051c14,
+    0 0 0 6px rgba(212, 175, 55, 0.45),
+    0 24px 60px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+  transition: transform 0.08s ease;
+}
+
+.sm-cabinet.shake {
+  animation: sm-shake 0.24s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes sm-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(0, 3px, 0); }
+  55% { transform: translate3d(0, -2px, 0); }
+  80% { transform: translate3d(0, 1.5px, 0); }
+}
+
+.sm-bulbs-col {
+  position: absolute;
+  top: 76px;
+  bottom: 92px;
+  width: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 3;
+}
+.sm-bulbs-col.left { left: 5px; }
+.sm-bulbs-col.right { right: 5px; }
+
+.sm-bulb {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6b5420;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.sm-bulb.on {
+  background: #fff3b0;
+  box-shadow: 0 0 6px #ffd166, 0 0 12px rgba(255, 196, 61, 0.8);
+}
+.sm-bulb.win-on {
+  background: #ff4d6d;
+  box-shadow: 0 0 8px #ff1744, 0 0 14px #ff9e00;
+}
+
+.sm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sm-badge-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #f3d58d;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+}
+
+.sm-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sm-pill-btn {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: linear-gradient(180deg, rgba(19, 58, 45, 0.95), rgba(8, 29, 22, 0.98));
+  color: #f6df9d;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.1s, filter 0.15s, border-color 0.15s;
+}
+.sm-pill-btn:hover { filter: brightness(1.15); border-color: #f6df9d; }
+.sm-pill-btn:active { transform: scale(0.95); }
+
+.sm-meters {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr 1.2fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sm-meter-box {
+  background: linear-gradient(180deg, #061712 0%, #0b241c 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+  padding: 6px 8px 7px;
+  text-align: center;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+.sm-meter-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #d6c598;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.sm-led-screen {
+  position: relative;
+  background: #070506;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-family: "Courier New", Consolas, Monaco, monospace;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.95);
+  overflow: hidden;
+}
+
+.sm-led-ghost {
+  position: absolute;
+  inset: 4px 6px;
+  color: rgba(255, 45, 65, 0.13);
+  pointer-events: none;
+  text-align: center;
+}
+
+.sm-led-val {
+  position: relative;
+  z-index: 1;
+  color: #ff2e43;
+  text-shadow: 0 0 8px rgba(255, 46, 67, 0.8), 0 0 16px rgba(255, 23, 68, 0.4);
+}
+
+.sm-led-screen.amber .sm-led-ghost { color: rgba(255, 193, 7, 0.14); }
+.sm-led-screen.amber .sm-led-val {
+  color: #ffca28;
+  text-shadow: 0 0 8px rgba(255, 202, 40, 0.8), 0 0 14px rgba(255, 152, 0, 0.45);
+}
+
+.sm-board-frame {
+  position: relative;
+  padding: 6px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #051711 0%, #09221a 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.7);
+  margin-bottom: 12px;
+}
+
+.sm-board {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  gap: 5px;
+  aspect-ratio: 1 / 1;
+  position: relative;
+}
+
+.sm-tile {
+  position: relative;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf6 0%, #f5ebd4 65%, #e5d6b5 100%);
+  border: 1.5px solid #c9ab67;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 3px rgba(120, 88, 30, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  overflow: hidden;
+  transition: transform 0.1s ease, filter 0.18s ease, box-shadow 0.12s ease;
+}
+
+.sm-tile.luck-tile {
+  background: linear-gradient(180deg, #0f7a55 0%, #085038 65%, #053625 100%);
+  border-color: #4ad99d;
+  box-shadow:
+    inset 0 1px 0 rgba(145, 255, 210, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+    0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.sm-tile-icon {
+  width: 64%;
+  height: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sm-tile-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.25));
+}
+
+.sm-tile-mult {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #2b1d0e;
+  margin-top: 1px;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.sm-tile-mult.small-mult { color: #0b5ed7; }
+.sm-tile.luck-tile .sm-tile-mult { color: #eafff5; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+
+.sm-board.has-win .sm-tile:not(.win-flash):not(.luck-flash) {
+  filter: brightness(0.42) saturate(0.55);
+}
+
+.sm-tile.chase-head {
+  z-index: 6;
+  background: linear-gradient(180deg, #fff4cc 0%, #ffbe3b 55%, #ff5722 100%);
+  border: 2px solid #ffffff;
+  transform: scale(1.06);
+  box-shadow:
+    0 0 12px #ff3d00,
+    0 0 24px rgba(255, 145, 0, 0.95),
+    inset 0 0 8px rgba(255, 255, 255, 0.85);
+}
+.sm-tile.chase-head .sm-tile-mult {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(120, 0, 0, 0.95);
+}
+
+.sm-tile.chase-trail-1 {
+  z-index: 4;
+  border-color: #ff6d00;
+  box-shadow: 0 0 12px rgba(255, 87, 34, 0.85), inset 0 0 10px rgba(255, 196, 0, 0.55);
+}
+.sm-tile.chase-trail-2 {
+  z-index: 3;
+  border-color: #ffa726;
+  box-shadow: 0 0 8px rgba(255, 167, 38, 0.55), inset 0 0 6px rgba(255, 213, 79, 0.35);
+}
+.sm-tile.chase-trail-3 {
+  z-index: 2;
+  border-color: #ffd54f;
+  box-shadow: 0 0 5px rgba(255, 213, 79, 0.35);
+}
+
+.sm-tile.win-flash {
+  z-index: 10;
+  transform: scale(1.09);
+  border: 2px solid #ffffff;
+  animation: sm-win-strobe 0.36s steps(2, end) infinite;
+}
+.sm-tile.win-flash .sm-tile-mult {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+  font-size: 11px;
+}
+.sm-tile.win-flash::before {
+  content: "WIN";
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  background: #ffffff;
+  color: #d90429;
+  font-size: 7px;
+  font-weight: 900;
+  padding: 1px 3px;
+  border-radius: 3px;
+  line-height: 1;
+  z-index: 5;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.sm-tile.win-flash::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.78) 50%, transparent 65%);
+  animation: sm-sheen 0.85s linear infinite;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes sm-win-strobe {
+  0% {
+    background: linear-gradient(180deg, #ff1744 0%, #d90429 100%);
+    box-shadow: 0 0 16px #ff1744, 0 0 32px rgba(255, 23, 68, 0.95), inset 0 0 10px rgba(255,255,255,0.5);
+  }
+  100% {
+    background: linear-gradient(180deg, #ffd60a 0%, #ff9e00 100%);
+    box-shadow: 0 0 16px #ff9e00, 0 0 32px rgba(255, 190, 11, 0.95), inset 0 0 10px rgba(255,255,255,0.65);
+  }
+}
+
+@keyframes sm-sheen {
+  0% { transform: translateX(-110%) rotate(15deg); }
+  100% { transform: translateX(110%) rotate(15deg); }
+}
+
+.sm-tile.luck-flash {
+  z-index: 10;
+  transform: scale(1.08);
+  border: 2px solid #ffffff;
+  animation: sm-luck-strobe 0.34s steps(2, end) infinite;
+}
+@keyframes sm-luck-strobe {
+  0% {
+    background: linear-gradient(180deg, #00ffa6 0%, #00c48c 100%);
+    box-shadow: 0 0 16px #00ffa6, 0 0 30px rgba(0, 255, 166, 0.95);
+  }
+  100% {
+    background: linear-gradient(180deg, #00e5ff 0%, #0091ea 100%);
+    box-shadow: 0 0 16px #00e5ff, 0 0 30px rgba(0, 229, 255, 0.95);
+  }
+}
+
+.sm-center-panel {
+  grid-column: 2 / 7;
+  grid-row: 2 / 7;
+  border-radius: 10px;
+  border: 1.5px solid rgba(212, 175, 55, 0.72);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%,
+      rgba(165, 22, 34, 0.45) 0deg 10deg,
+      rgba(92, 10, 18, 0.65) 10deg 20deg),
+    radial-gradient(circle at 50% 45%, #8a101d 0%, #4b070e 72%, #2c0408 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.65);
+}
+
+.sm-center-edition {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #f3d284;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.sm-center-title {
+  font-size: clamp(24px, 6.5vw, 34px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fff6c8 0%, #f5c95c 45%, #c98a1c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #4d1900) drop-shadow(0 5px 8px rgba(0,0,0,0.7));
+  margin-bottom: 4px;
+}
+
+.sm-center-sub {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: #f4d6a0;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+}
+
+.sm-status-pill {
+  width: 92%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(164, 118, 28, 0.85) 0%, rgba(92, 60, 10, 0.92) 100%);
+  border: 1px solid rgba(255, 224, 130, 0.7);
+  color: #fff8e1;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+  transition: transform 0.15s;
+}
+.sm-status-pill.highlight {
+  background: linear-gradient(180deg, #e53935 0%, #9b0014 100%);
+  border-color: #ffd54f;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(255, 61, 0, 0.65);
+}
+
+.sm-center-hint {
+  font-size: 10px;
+  color: rgba(255, 225, 185, 0.78);
+  line-height: 1.35;
+}
+
+.sm-bet-console {
+  background: linear-gradient(180deg, #061812 0%, #0b241c 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 12px;
+  padding: 8px 6px;
+  margin-bottom: 12px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.sm-bet-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+
+.sm-bet-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sm-bet-led {
+  background: #070506;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  text-align: center;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 12px;
+  font-weight: 900;
+  color: #ff2e43;
+  text-shadow: 0 0 6px rgba(255, 46, 67, 0.75);
+  padding: 2px 0;
+  line-height: 1.1;
+}
+
+.sm-bet-btn {
+  appearance: none;
+  border: 1.5px solid #c9ab67;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #fffdf6 0%, #f3e6c8 70%, #decb9e 100%);
+  padding: 4px 2px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #7a5c22, 0 3px 5px rgba(0,0,0,0.45);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.12s;
+}
+.sm-bet-btn:hover { filter: brightness(1.06); }
+.sm-bet-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #7a5c22, inset 0 1px 3px rgba(0,0,0,0.3);
+}
+.sm-bet-btn.has-bet {
+  border-color: #ff9e00;
+  box-shadow: 0 2px 0 #9b5d00, 0 0 8px rgba(255, 158, 0, 0.5);
+}
+.sm-bet-btn.win-bet-flash {
+  border-color: #ffffff;
+  animation: sm-win-strobe 0.36s steps(2, end) infinite;
+}
+.sm-bet-btn.win-bet-flash .sm-bet-mult {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+}
+
+.sm-bet-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sm-bet-icon svg { width: 100%; height: 100%; display: block; }
+
+.sm-bet-mult {
+  font-size: 9px;
+  font-weight: 900;
+  color: #2b1d0e;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.sm-action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.35fr 1fr 1fr;
+  align-items: center;
+  gap: 6px;
+}
+
+.sm-act-btn {
+  appearance: none;
+  height: 46px;
+  border-radius: 9px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.15;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  transition: transform 0.08s, filter 0.12s;
+  padding: 2px 4px;
+}
+.sm-act-btn:hover { filter: brightness(1.1); }
+.sm-act-btn:active { transform: translateY(2px) scale(0.97); }
+.sm-act-btn:disabled { opacity: 0.45; cursor: not-allowed; filter: grayscale(0.4); }
+.sm-act-sub { font-size: 9px; opacity: 0.9; font-weight: 700; }
+
+.sm-btn-coin {
+  background: linear-gradient(180deg, #16a36e 0%, #0b6e48 100%);
+  border-color: #6ee7b7;
+  box-shadow: 0 3px 0 #05442b, 0 5px 10px rgba(0,0,0,0.45);
+}
+.sm-btn-blue {
+  background: linear-gradient(180deg, #2563eb 0%, #163d99 100%);
+  border-color: #93c5fd;
+  box-shadow: 0 3px 0 #0d2563, 0 5px 10px rgba(0,0,0,0.45);
+}
+.sm-btn-amber {
+  background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+  border-color: #fde68a;
+  box-shadow: 0 3px 0 #78350f, 0 5px 10px rgba(0,0,0,0.45);
+}
+.sm-btn-amber.gamble-ready {
+  animation: sm-gamble-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes sm-gamble-pulse {
+  from { box-shadow: 0 3px 0 #78350f, 0 0 8px rgba(251, 191, 36, 0.4); }
+  to { box-shadow: 0 3px 0 #78350f, 0 0 18px rgba(251, 191, 36, 0.95); }
+}
+
+.sm-start-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.sm-btn-start {
+  appearance: none;
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 3px solid #f2d079;
+  background:
+    radial-gradient(circle at 35% 28%, #ff5c77 0%, #d90429 48%, #7a0016 100%);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 3px #5c400a,
+    0 6px 16px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(217, 4, 41, 0.55),
+    inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  transition: transform 0.1s, filter 0.15s;
+  overflow: hidden;
+}
+.sm-btn-start::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, 0.45) 50%, transparent 62%);
+  animation: sm-sheen 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.sm-btn-start:hover { filter: brightness(1.12); transform: scale(1.03); }
+.sm-btn-start:active { transform: scale(0.94); }
+.sm-btn-start:disabled { opacity: 0.65; cursor: not-allowed; }
+.sm-start-cn { font-size: 15px; font-weight: 900; line-height: 1.05; text-shadow: 0 2px 3px rgba(0,0,0,0.7); }
+.sm-start-en { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; color: #ffe4a3; }
+
+.sm-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sm-win-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(20, 4, 8, 0.78) 0%, rgba(0, 0, 0, 0.88) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  text-align: center;
+  padding: 20px;
+}
+.sm-win-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.sm-win-tier {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #fff9d6 0%, #ffd166 45%, #ff6d00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 #5c1900) drop-shadow(0 0 22px rgba(255, 160, 0, 0.85));
+  animation: sm-pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.sm-win-amount {
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 52px;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 0 18px #ff9e00, 0 4px 0 #7a2800;
+  margin-top: 6px;
+}
+.sm-win-dismiss {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #f4d6a0;
+  opacity: 0.85;
+}
+@keyframes sm-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 420px) {
+  .sm-cabinet { padding: 10px 10px 12px; border-radius: 16px; }
+  .sm-bulbs-col { display: none; }
+  .sm-led-screen { font-size: 18px; letter-spacing: 2px; }
+  .sm-tile-mult { font-size: 9px; }
+  .sm-bet-icon { width: 20px; height: 20px; }
+  .sm-act-btn { height: 42px; font-size: 11px; }
+  .sm-btn-start { width: 60px; height: 60px; }
+  .sm-start-cn { font-size: 14px; }
+}
+
+</style>
+</head>
+<body>
+<div id="sm92-host">
+
+<div class="sm-stage">
+  <div class="sm-cabinet" id="smCabinet">
+    <div class="sm-bulbs-col left" id="smBulbsL"></div>
+    <div class="sm-bulbs-col right" id="smBulbsR"></div>
+
+    <div class="sm-topbar">
+      <div class="sm-badge-title">★ 1992 经典街机厅复刻</div>
+      <div class="sm-top-actions">
+        <button type="button" class="sm-pill-btn" id="smSoundBtn">🔊 音效开</button>
+      </div>
+    </div>
+
+    <div class="sm-meters">
+      <div class="sm-meter-box">
+        <div class="sm-meter-label">WIN 得分</div>
+        <div class="sm-led-screen">
+          <div class="sm-led-ghost">8888</div>
+          <div class="sm-led-val" id="smWinVal">0000</div>
+        </div>
+      </div>
+      <div class="sm-meter-box">
+        <div class="sm-meter-label">比倍 1-14</div>
+        <div class="sm-led-screen amber">
+          <div class="sm-led-ghost">88</div>
+          <div class="sm-led-val" id="smGambleVal">00</div>
+        </div>
+      </div>
+      <div class="sm-meter-box">
+        <div class="sm-meter-label">CREDIT 信用分</div>
+        <div class="sm-led-screen">
+          <div class="sm-led-ghost">8888</div>
+          <div class="sm-led-val" id="smCreditVal">0200</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sm-board-frame">
+      <div class="sm-board" id="smBoard">
+        <div class="sm-center-panel">
+          <div class="sm-center-edition">★ ROYAL ARCADE EDITION ★</div>
+          <div class="sm-center-title">超级小玛莉</div>
+          <div class="sm-center-sub">SUPER MARY • 24-SLOT</div>
+          <div class="sm-status-pill" id="smStatus">点击下方水果键押注，按 START 启动跑灯！</div>
+          <div class="sm-center-hint">LUCK 触发大四喜 / 小三元 / 大三元 / 天女散花 • 中奖可比倍</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sm-bet-console">
+      <div class="sm-bet-grid" id="smBetGrid"></div>
+    </div>
+
+    <div class="sm-action-bar">
+      <button type="button" class="sm-act-btn sm-btn-coin" id="smCoinBtn">
+        <span>投币</span><span class="sm-act-sub">+50</span>
+      </button>
+      <button type="button" class="sm-act-btn sm-btn-blue" id="smCollectBtn">
+        <span>◀ 存分</span>
+      </button>
+      <button type="button" class="sm-act-btn sm-btn-blue" id="smTakeBtn">
+        <span>拿分 ▶</span>
+      </button>
+      <div class="sm-start-wrap">
+        <button type="button" class="sm-btn-start" id="smStartBtn">
+          <span class="sm-start-cn">开始</span>
+          <span class="sm-start-en">START</span>
+        </button>
+      </div>
+      <button type="button" class="sm-act-btn sm-btn-amber" id="smSmallBtn">
+        <span>小</span><span class="sm-act-sub">1-7</span>
+      </button>
+      <button type="button" class="sm-act-btn sm-btn-amber" id="smBigBtn">
+        <span>大</span><span class="sm-act-sub">8-14</span>
+      </button>
+    </div>
+
+    <canvas class="sm-fx-canvas" id="smFxCanvas"></canvas>
+    <div class="sm-win-overlay" id="smWinOverlay">
+      <div class="sm-win-tier" id="smWinTier">BIG WIN</div>
+      <div class="sm-win-amount" id="smWinAmount">0</div>
+      <div class="sm-win-dismiss">点击任意处继续</div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+
+(function(rootEl) {
+  const $ = (sel) => rootEl.querySelector(sel);
+  const STORAGE_KEY = 'sm92_player_state_v1';
+
+  // Crisp 2.5D Vector SVG Icons (Zero System Emoji)
+  const ICONS = {
+    apple: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gAp" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="55%" stop-color="#d90429"/><stop offset="100%" stop-color="#7a0016"/></radialGradient></defs><path d="M33 16 C35 8 44 6 48 9 C45 15 39 18 33 16Z" fill="#2ec4b6" stroke="#065a3c" stroke-width="2"/><path d="M32 18 C31 11 28 8 25 8" fill="none" stroke="#5c3a21" stroke-width="3.2" stroke-linecap="round"/><path d="M32 18 C22 14 11 21 12 36 C13 49 22 57 29 56 C31 56 32 54 32 54 C32 54 33 56 35 56 C42 57 51 49 52 36 C53 21 42 14 32 18Z" fill="url(#gAp)" stroke="#5c0010" stroke-width="2.2"/><ellipse cx="22" cy="28" rx="4.5" ry="8" transform="rotate(-20 22 28)" fill="rgba(255,255,255,0.45)"/></svg>`,
+    orange: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gOr" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#ffd166"/><stop offset="55%" stop-color="#fb8500"/><stop offset="100%" stop-color="#b54400"/></radialGradient></defs><path d="M33 14 C37 8 46 8 49 12 C45 17 38 18 33 14Z" fill="#38b000" stroke="#1b4332" stroke-width="2"/><circle cx="32" cy="36" r="21" fill="url(#gOr)" stroke="#7c2d00" stroke-width="2.2"/><ellipse cx="23" cy="27" rx="5" ry="7.5" transform="rotate(-25 23 27)" fill="rgba(255,255,255,0.42)"/><circle cx="40" cy="43" r="1.4" fill="#9c3800" opacity="0.5"/><circle cx="44" cy="36" r="1.4" fill="#9c3800" opacity="0.5"/><circle cx="35" cy="48" r="1.4" fill="#9c3800" opacity="0.5"/></svg>`,
+    lemon: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gLe" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#fff89a"/><stop offset="55%" stop-color="#ffd60a"/><stop offset="100%" stop-color="#c98a00"/></radialGradient></defs><path d="M36 16 C40 10 48 10 51 14 C47 18 41 19 36 16Z" fill="#38b000" stroke="#1b4332" stroke-width="2"/><path d="M12 38 C12 24 23 16 36 16 C45 16 53 23 53 33 C53 45 41 54 27 54 C18 54 12 47 12 38Z" fill="url(#gLe)" stroke="#8c5c00" stroke-width="2.2"/><ellipse cx="25" cy="27" rx="6" ry="3.8" transform="rotate(-28 25 27)" fill="rgba(255,255,255,0.55)"/></svg>`,
+    bell: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gBe" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="45%" stop-color="#f4b400"/><stop offset="100%" stop-color="#9e6200"/></linearGradient></defs><circle cx="32" cy="11" r="4.5" fill="#ffd166" stroke="#7a4800" stroke-width="2"/><circle cx="32" cy="52" r="5.5" fill="#d97706" stroke="#6b3800" stroke-width="2"/><path d="M32 14 C20 14 15 24 14 38 L9 46 C8 48 10 50 13 50 L51 50 C54 50 56 48 55 46 L50 38 C49 24 44 14 32 14Z" fill="url(#gBe)" stroke="#6b3800" stroke-width="2.2"/><path d="M22 24 C20 30 19 36 17 42" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/></svg>`,
+    watermelon: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gWm" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#c9184a"/></linearGradient></defs><path d="M8 25 C8 43 19 54 32 54 C45 54 56 43 56 25 Z" fill="#1b7f4b" stroke="#0b3d22" stroke-width="2.2"/><path d="M12 25 C12 40 21 49 32 49 C43 49 52 40 52 25 Z" fill="#e9f5db"/><path d="M14 25 C14 38 22 46 32 46 C42 46 50 38 50 25 Z" fill="url(#gWm)"/><ellipse cx="24" cy="33" rx="1.7" ry="3" fill="#2b0910"/><ellipse cx="32" cy="37" rx="1.7" ry="3" fill="#2b0910"/><ellipse cx="40" cy="33" rx="1.7" ry="3" fill="#2b0910"/><ellipse cx="28" cy="29" rx="1.4" ry="2.4" fill="#2b0910"/><ellipse cx="36" cy="29" rx="1.4" ry="2.4" fill="#2b0910"/></svg>`,
+    star: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gSt1" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff3b0"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient><linearGradient id="gSt2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#90e0ef"/><stop offset="100%" stop-color="#0077b6"/></linearGradient></defs><polygon points="24,12 28.5,22 39.5,23.2 31.2,30.5 33.5,41.5 24,36 14.5,41.5 16.8,30.5 8.5,23.2 19.5,22" fill="url(#gSt1)" stroke="#7c4700" stroke-width="2" stroke-linejoin="round"/><polygon points="43,22 46.8,30.5 56,31.5 49,37.8 51,47 43,42.3 35,47 37,37.8 30,31.5 39.2,30.5" fill="url(#gSt2)" stroke="#023e8a" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    seven: `<svg viewBox="0 0 64 64"><defs><linearGradient id="g77" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="48%" stop-color="#d90429"/><stop offset="100%" stop-color="#780015"/></linearGradient></defs><g font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="38" text-anchor="middle"><text x="23" y="46" fill="url(#g77)" stroke="#f5c95c" stroke-width="2.5">7</text><text x="44" y="49" fill="url(#g77)" stroke="#f5c95c" stroke-width="2.5">7</text></g></svg>`,
+    bar: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gBr" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffe599"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#8c6210"/></linearGradient></defs><rect x="6" y="16" width="52" height="32" rx="6" fill="#18120c" stroke="url(#gBr)" stroke-width="3.5"/><rect x="11" y="21" width="42" height="22" rx="3" fill="none" stroke="rgba(255,229,153,0.45)" stroke-width="1.2"/><text x="32" y="39" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" fill="url(#gBr)" letter-spacing="1">BAR</text></svg>`,
+    luck: `<svg viewBox="0 0 64 64"><polygon points="32,6 54,19 54,45 32,58 10,45 10,19" fill="#064e3b" stroke="#6ee7b7" stroke-width="3"/><polygon points="32,12 48,22 48,42 32,52 16,42 16,22" fill="none" stroke="rgba(110,231,183,0.45)" stroke-width="1.5"/><text x="32" y="37" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="14" fill="#ecfdf5" letter-spacing="0.5">LUCK</text></svg>`
+  };
+
+  // 24-Slot Perimeter Track (Clockwise from top-left)
+  const SLOTS = [
+    { r: 1, c: 1, key: 'orange', label: '5x', mult: 5 },
+    { r: 1, c: 2, key: 'bell', label: '7x', mult: 7 },
+    { r: 1, c: 3, key: 'bar', label: '小25x', mult: 25, small: true },
+    { r: 1, c: 4, key: 'bar', label: '50x', mult: 50 },
+    { r: 1, c: 5, key: 'apple', label: '2x', mult: 2 },
+    { r: 1, c: 6, key: 'apple', label: '小1x', mult: 1, small: true },
+    { r: 1, c: 7, key: 'lemon', label: '7x', mult: 7 },
+    { r: 2, c: 7, key: 'watermelon', label: '10x', mult: 10 },
+    { r: 3, c: 7, key: 'watermelon', label: '小1x', mult: 1, small: true },
+    { r: 4, c: 7, key: 'luck', label: '送灯', mult: 0, isLuck: true },
+    { r: 5, c: 7, key: 'apple', label: '2x', mult: 2 },
+    { r: 6, c: 7, key: 'orange', label: '小1x', mult: 1, small: true },
+    { r: 7, c: 7, key: 'orange', label: '5x', mult: 5 },
+    { r: 7, c: 6, key: 'bell', label: '7x', mult: 7 },
+    { r: 7, c: 5, key: 'seven', label: '小1x', mult: 1, small: true },
+    { r: 7, c: 4, key: 'seven', label: '20x', mult: 20 },
+    { r: 7, c: 3, key: 'apple', label: '2x', mult: 2 },
+    { r: 7, c: 2, key: 'lemon', label: '小1x', mult: 1, small: true },
+    { r: 7, c: 1, key: 'lemon', label: '7x', mult: 7 },
+    { r: 6, c: 1, key: 'star', label: '15x', mult: 15 },
+    { r: 5, c: 1, key: 'star', label: '小1x', mult: 1, small: true },
+    { r: 4, c: 1, key: 'luck', label: '送灯', mult: 0, isLuck: true },
+    { r: 3, c: 1, key: 'apple', label: '2x', mult: 2 },
+    { r: 2, c: 1, key: 'bell', label: '小1x', mult: 1, small: true }
+  ];
+
+  // Calibrated slot weights for ~98.0% theoretical RTP across EVERY symbol
+  const SLOT_WEIGHTS = [768.01, 493.14, 4.47, 145.76, 781.01, 95.91, 493.14, 735.51, 112.9, 550.0, 781.01, 117.89, 768.01, 493.14, 78.13, 254.49, 781.01, 105.97, 493.14, 414.83, 95.51, 550.0, 781.01, 105.97];
+
+  const BET_ITEMS = [
+    { key: 'bar', mult: '50x' },
+    { key: 'seven', mult: '20x' },
+    { key: 'star', mult: '15x' },
+    { key: 'watermelon', mult: '10x' },
+    { key: 'bell', mult: '7x' },
+    { key: 'lemon', mult: '7x' },
+    { key: 'orange', mult: '5x' },
+    { key: 'apple', mult: '2x' }
+  ];
+
+  // State
+  let credit = 200;
+  let winScore = 0;
+  let gambleNum = 0;
+  let soundOn = true;
+  let spinning = false;
+  let currentIdx = 0;
+  const bets = {};
+  const lastBets = {};
+  BET_ITEMS.forEach((b) => { bets[b.key] = 0; lastBets[b.key] = 0; });
+
+  // LocalStorage Auto-Save / Restore (Per-visitor isolated)
+  function saveState() {
+    try {
+      const payload = {
+        credit: Math.max(0, Math.floor(credit)),
+        winScore: Math.max(0, Math.floor(winScore)),
+        soundOn: !!soundOn,
+        bets: spinning ? {} : { ...bets },
+        lastBets: { ...lastBets }
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data && typeof data === 'object') {
+        if (typeof data.credit === 'number' && isFinite(data.credit) && data.credit >= 0) {
+          credit = Math.floor(data.credit);
+        }
+        if (typeof data.winScore === 'number' && isFinite(data.winScore) && data.winScore >= 0) {
+          winScore = Math.floor(data.winScore);
+        }
+        if (typeof data.soundOn === 'boolean') {
+          soundOn = data.soundOn;
+        }
+        if (data.bets && typeof data.bets === 'object') {
+          BET_ITEMS.forEach((b) => {
+            const v = Number(data.bets[b.key]);
+            if (isFinite(v) && v >= 0 && v <= 99) bets[b.key] = Math.floor(v);
+          });
+        }
+        if (data.lastBets && typeof data.lastBets === 'object') {
+          BET_ITEMS.forEach((b) => {
+            const v = Number(data.lastBets[b.key]);
+            if (isFinite(v) && v >= 0 && v <= 99) lastBets[b.key] = Math.floor(v);
+          });
+        }
+      }
+    } catch (e) {}
+  }
+
+  loadState();
+
+  // DOM refs
+  const cabinet = $('#smCabinet');
+  const boardEl = $('#smBoard');
+  const betGridEl = $('#smBetGrid');
+  const winValEl = $('#smWinVal');
+  const gambleValEl = $('#smGambleVal');
+  const creditValEl = $('#smCreditVal');
+  const statusEl = $('#smStatus');
+  const startBtn = $('#smStartBtn');
+  const smallBtn = $('#smSmallBtn');
+  const bigBtn = $('#smBigBtn');
+  const soundBtn = $('#smSoundBtn');
+  const winOverlay = $('#smWinOverlay');
+  const winTierEl = $('#smWinTier');
+  const winAmountEl = $('#smWinAmount');
+  const fxCanvas = $('#smFxCanvas');
+  const ctx = fxCanvas.getContext('2d');
+
+  soundBtn.textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
+
+  // Side Bulbs
+  const bulbs = [];
+  ['#smBulbsL', '#smBulbsR'].forEach((sel) => {
+    const col = $(sel);
+    for (let i = 0; i < 16; i++) {
+      const d = document.createElement('div');
+      d.className = 'sm-bulb';
+      col.appendChild(d);
+      bulbs.push(d);
+    }
+  });
+  let bulbTick = 0;
+  let bulbWinMode = false;
+  setInterval(() => {
+    bulbTick++;
+    bulbs.forEach((b, i) => {
+      b.classList.remove('on', 'win-on');
+      if (bulbWinMode) {
+        if ((i + bulbTick) % 2 === 0) b.classList.add('win-on');
+      } else {
+        if ((i + bulbTick) % 3 === 0) b.classList.add('on');
+      }
+    });
+  }, 240);
+
+  // Build 24 Tiles
+  const tileEls = [];
+  SLOTS.forEach((slot) => {
+    const el = document.createElement('div');
+    el.className = 'sm-tile' + (slot.isLuck ? ' luck-tile' : '');
+    el.style.gridRow = slot.r;
+    el.style.gridColumn = slot.c;
+    el.innerHTML = `
+      <div class="sm-tile-icon">${ICONS[slot.key]}</div>
+      <div class="sm-tile-mult${slot.small ? ' small-mult' : ''}">${slot.label}</div>
+    `;
+    boardEl.appendChild(el);
+    tileEls.push(el);
+  });
+
+  // Build 8 Bet Buttons
+  const betLedEls = {};
+  const betBtnEls = {};
+  BET_ITEMS.forEach((item) => {
+    const col = document.createElement('div');
+    col.className = 'sm-bet-col';
+    const led = document.createElement('div');
+    led.className = 'sm-bet-led';
+    led.textContent = '00';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sm-bet-btn';
+    btn.innerHTML = `<div class="sm-bet-icon">${ICONS[item.key]}</div><div class="sm-bet-mult">${item.mult}</div>`;
+    btn.addEventListener('click', () => addBet(item.key));
+    col.appendChild(led);
+    col.appendChild(btn);
+    betGridEl.appendChild(col);
+    betLedEls[item.key] = led;
+    betBtnEls[item.key] = btn;
+  });
+
+  // Web Audio Synthesizer
+  let audioCtx = null;
+  function getAudio() {
+    if (!soundOn) return null;
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, dur, type = 'square', vol = 0.08, slideTo = null) {
+    const ac = getAudio();
+    if (!ac) return;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ac.currentTime);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ac.currentTime + dur);
+    gain.gain.setValueAtTime(vol, ac.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start();
+    osc.stop(ac.currentTime + dur);
+  }
+
+  function playWinFanfare(big) {
+    const notes = big ? [523, 659, 784, 1047, 784, 1047, 1319] : [523, 659, 784, 1047];
+    notes.forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.11), i * 85));
+  }
+
+  function playLuckSiren() {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(() => playTone(i % 2 === 0 ? 880 : 1175, 0.09, 'sawtooth', 0.07), i * 90);
+    }
+  }
+
+  // Coin Fountain Canvas Particles
+  let coins = [];
+  let animFrameId = null;
+
+  function resizeCanvas() {
+    const rect = cabinet.getBoundingClientRect();
+    fxCanvas.width = rect.width * (window.devicePixelRatio || 1);
+    fxCanvas.height = rect.height * (window.devicePixelRatio || 1);
+    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+  }
+
+  function spawnCoins(count) {
+    resizeCanvas();
+    const w = cabinet.clientWidth;
+    const h = cabinet.clientHeight;
+    for (let i = 0; i < count; i++) {
+      coins.push({
+        x: w * 0.5 + (Math.random() - 0.5) * 90,
+        y: h * 0.45 + (Math.random() - 0.5) * 30,
+        vx: (Math.random() - 0.5) * 9,
+        vy: -7 - Math.random() * 7,
+        r: 7 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        spin: Math.random() * Math.PI,
+        vspin: 0.15 + Math.random() * 0.15,
+        alpha: 1
+      });
+    }
+    if (!animFrameId) renderCoins();
+  }
+
+  function renderCoins() {
+    const w = cabinet.clientWidth;
+    const h = cabinet.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    coins = coins.filter((c) => c.y < h + 30 && c.alpha > 0.02);
+    for (const c of coins) {
+      c.vy += 0.34;
+      c.x += c.vx;
+      c.y += c.vy;
+      c.rot += c.vrot;
+      c.spin += c.vspin;
+      if (c.y > h - 24 && c.vy > 0) {
+        c.vy *= -0.45;
+        c.vx *= 0.85;
+      }
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      const scaleX = Math.max(0.22, Math.abs(Math.cos(c.spin)));
+      ctx.scale(scaleX, 1);
+      const grad = ctx.createRadialGradient(-2, -2, 1, 0, 0, c.r);
+      grad.addColorStop(0, '#fff7cc');
+      grad.addColorStop(0.55, '#f5c23b');
+      grad.addColorStop(1, '#a66c00');
+      ctx.beginPath();
+      ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#6e4500';
+      ctx.stroke();
+      ctx.restore();
+    }
+    if (coins.length > 0) {
+      animFrameId = requestAnimationFrame(renderCoins);
+    } else {
+      ctx.clearRect(0, 0, w, h);
+      animFrameId = null;
+    }
+  }
+
+  // UI Helpers
+  function fmt(n, len) {
+    return String(Math.max(0, Math.floor(n))).padStart(len, '0');
+  }
+
+  function updateMeters() {
+    winValEl.textContent = fmt(winScore, 4);
+    gambleValEl.textContent = fmt(gambleNum, 2);
+    creditValEl.textContent = fmt(credit, 4);
+    BET_ITEMS.forEach((b) => {
+      const v = bets[b.key];
+      betLedEls[b.key].textContent = fmt(v, 2);
+      betBtnEls[b.key].classList.toggle('has-bet', v > 0);
+    });
+    const canGamble = !spinning && winScore > 0;
+    smallBtn.classList.toggle('gamble-ready', canGamble);
+    bigBtn.classList.toggle('gamble-ready', canGamble);
+  }
+
+  function setStatus(msg, highlight = false) {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('highlight', highlight);
+  }
+
+  function clearBoardHighlights() {
+    boardEl.classList.remove('has-win');
+    bulbWinMode = false;
+    tileEls.forEach((el) => {
+      el.classList.remove('chase-head', 'chase-trail-1', 'chase-trail-2', 'chase-trail-3', 'win-flash', 'luck-flash');
+    });
+    BET_ITEMS.forEach((b) => betBtnEls[b.key].classList.remove('win-bet-flash'));
+  }
+
+  function renderChase(idx, withTrail = true) {
+    tileEls.forEach((el) => el.classList.remove('chase-head', 'chase-trail-1', 'chase-trail-2', 'chase-trail-3'));
+    tileEls[idx].classList.add('chase-head');
+    if (withTrail) {
+      tileEls[(idx - 1 + 24) % 24].classList.add('chase-trail-1');
+      tileEls[(idx - 2 + 24) % 24].classList.add('chase-trail-2');
+      tileEls[(idx - 3 + 24) % 24].classList.add('chase-trail-3');
+    }
+  }
+
+  function triggerShake() {
+    cabinet.classList.remove('shake');
+    void cabinet.offsetWidth;
+    cabinet.classList.add('shake');
+  }
+
+  function showBigWin(amount) {
+    let tier = 'BIG WIN';
+    if (amount >= 200) tier = 'SUPER WIN';
+    else if (amount >= 100) tier = 'MEGA WIN';
+    winTierEl.textContent = tier;
+    winOverlay.classList.add('show');
+    let cur = 0;
+    const step = Math.max(1, Math.ceil(amount / 28));
+    const timer = setInterval(() => {
+      cur = Math.min(amount, cur + step);
+      winAmountEl.textContent = cur;
+      if (cur >= amount) clearInterval(timer);
+    }, 28);
+    spawnCoins(amount >= 200 ? 75 : 45);
+    setTimeout(() => winOverlay.classList.remove('show'), 2800);
+  }
+  winOverlay.addEventListener('click', () => winOverlay.classList.remove('show'));
+
+  // Betting & Credits
+  function totalBet() {
+    return BET_ITEMS.reduce((s, b) => s + bets[b.key], 0);
+  }
+
+  function addBet(key) {
+    if (spinning) return;
+    if (winScore > 0) collectWin();
+    clearBoardHighlights();
+    if (credit <= 0) {
+      setStatus('信用分不足，请点击左下角「投币 +50」', true);
+      playTone(180, 0.14, 'sawtooth', 0.08);
+      return;
+    }
+    if (bets[key] >= 99) return;
+    bets[key] += 1;
+    credit -= 1;
+    playTone(540 + bets[key] * 12, 0.055, 'square', 0.06);
+    setStatus(`已押注共 ${totalBet()} 分，按 START 启动跑灯！`);
+    updateMeters();
+    saveState();
+  }
+
+  function collectWin() {
+    if (spinning || winScore <= 0) return;
+    credit += winScore;
+    winScore = 0;
+    gambleNum = 0;
+    playTone(880, 0.12, 'triangle', 0.09, 1320);
+    setStatus('已将得分存入信用分！');
+    updateMeters();
+    saveState();
+  }
+
+  function takeCreditToWin() {
+    if (spinning) return;
+    if (winScore > 0) {
+      collectWin();
+      return;
+    }
+    if (credit >= 10) {
+      credit -= 10;
+      winScore += 10;
+      playTone(660, 0.1, 'triangle', 0.08);
+      setStatus('已取出 10 分到得分栏，可直接比倍猜大小！');
+      updateMeters();
+      saveState();
+    }
+  }
+
+  function clearBetsForNextRound() {
+    BET_ITEMS.forEach((b) => {
+      lastBets[b.key] = bets[b.key];
+      bets[b.key] = 0;
+    });
+  }
+
+  function restoreLastBetsIfEmpty() {
+    if (totalBet() > 0) return true;
+    const prevTotal = BET_ITEMS.reduce((s, b) => s + lastBets[b.key], 0);
+    if (prevTotal > 0 && credit >= prevTotal) {
+      BET_ITEMS.forEach((b) => { bets[b.key] = lastBets[b.key]; });
+      credit -= prevTotal;
+      updateMeters();
+      return true;
+    }
+    if (credit >= 8) {
+      BET_ITEMS.forEach((b) => { bets[b.key] = 1; });
+      credit -= 8;
+      updateMeters();
+      return true;
+    }
+    return false;
+  }
+
+  // Calibrated 98% RTP Weighted Picker
+  const TOTAL_WEIGHT = SLOT_WEIGHTS.reduce((a, b) => a + b, 0);
+  function pickWeightedSlot() {
+    let r = Math.random() * TOTAL_WEIGHT;
+    for (let i = 0; i < SLOT_WEIGHTS.length; i++) {
+      r -= SLOT_WEIGHTS[i];
+      if (r <= 0) return i;
+    }
+    return 0;
+  }
+
+  // Core Spin Engine
+  function startSpin() {
+    if (spinning) return;
+    if (winScore > 0) collectWin();
+
+    if (!restoreLastBetsIfEmpty()) {
+      setStatus('信用分不足，请先点击「投币 +50」！', true);
+      playTone(180, 0.15, 'sawtooth', 0.08);
+      return;
+    }
+
+    spinning = true;
+    gambleNum = 0;
+    saveState();
+    clearBoardHighlights();
+    startBtn.disabled = true;
+    setStatus('跑灯高速运转中...');
+
+    const targetIdx = pickWeightedSlot();
+    const laps = 3;
+    const stepsToTarget = ((targetIdx - currentIdx) % 24 + 24) % 24;
+    const totalSteps = laps * 24 + stepsToTarget;
+    let step = 0;
+
+    function tick() {
+      currentIdx = (currentIdx + 1) % 24;
+      step++;
+      const remain = totalSteps - step;
+      renderChase(currentIdx, remain > 4);
+      playTone(remain <= 6 ? 340 + (6 - remain) * 55 : 620, 0.035, 'square', 0.05);
+
+      if (step < totalSteps) {
+        let delay = 40;
+        if (step < 6) delay = 135 - step * 15;
+        else if (remain < 12) delay = 45 + Math.pow(12 - remain, 1.65) * 6.8;
+        setTimeout(tick, delay);
+      } else {
+        onSpinStop(targetIdx);
+      }
+    }
+    tick();
+  }
+
+  function onSpinStop(idx) {
+    triggerShake();
+    playTone(150, 0.14, 'triangle', 0.14, 70);
+    const slot = SLOTS[idx];
+
+    if (slot.isLuck) {
+      runLuckBonus(idx);
+      return;
+    }
+
+    const betAmt = bets[slot.key] || 0;
+    const payout = betAmt * slot.mult;
+    tileEls[idx].classList.remove('chase-head');
+
+    if (payout > 0) {
+      winScore = payout;
+      bulbWinMode = true;
+      boardEl.classList.add('has-win');
+      tileEls[idx].classList.add('win-flash');
+      if (betBtnEls[slot.key]) betBtnEls[slot.key].classList.add('win-bet-flash');
+      setStatus(`🎉 中奖 ${slot.label}，赢得 ${payout} 分！可比倍或存分`, true);
+      playWinFanfare(payout >= 50);
+      if (payout >= 50) showBigWin(payout);
+      else spawnCoins(24);
+    } else {
+      tileEls[idx].classList.add('chase-head');
+      setStatus(`停在 ${slot.label}，未押中该项，再试一次！`);
+    }
+
+    clearBetsForNextRound();
+    spinning = false;
+    startBtn.disabled = false;
+    updateMeters();
+    saveState();
+  }
+
+  // Classic 1992 LUCK Bonus Events (calibrated with 98% RTP)
+  function runLuckBonus(luckIdx) {
+    playLuckSiren();
+    boardEl.classList.add('has-win');
+    tileEls[luckIdx].classList.remove('chase-head');
+    tileEls[luckIdx].classList.add('luck-flash');
+    bulbWinMode = true;
+
+    const u = Math.random();
+    let bonusIndices = [];
+    let bonusName = '';
+
+    if (u < 0.36) {
+      bonusName = '大四喜送灯';
+      bonusIndices = [4, 10, 16, 22]; // 4x Apple (2x)
+    } else if (u < 0.66) {
+      bonusName = '小三元送灯';
+      bonusIndices = [0, 1, 6]; // Orange 5x + Bell 7x + Lemon 7x
+    } else if (u < 0.84) {
+      bonusName = '大三元送灯';
+      bonusIndices = [15, 19, 7]; // 77 20x + Star 15x + Watermelon 10x
+    } else {
+      bonusName = '天女散花送灯';
+      const pool = SLOTS.map((s, i) => (!s.isLuck ? i : -1)).filter((i) => i >= 0);
+      while (bonusIndices.length < 4) {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        if (!bonusIndices.includes(pick)) bonusIndices.push(pick);
+      }
+    }
+
+    setStatus(`✨ LUCK 触发【${bonusName}】！`, true);
+    let totalPayout = 0;
+
+    bonusIndices.forEach((bIdx, i) => {
+      setTimeout(() => {
+        const s = SLOTS[bIdx];
+        tileEls[bIdx].classList.add('win-flash');
+        if (betBtnEls[s.key]) betBtnEls[s.key].classList.add('win-bet-flash');
+        const p = (bets[s.key] || 0) * s.mult;
+        totalPayout += p;
+        playTone(700 + i * 160, 0.14, 'triangle', 0.11);
+        triggerShake();
+
+        if (i === bonusIndices.length - 1) {
+          setTimeout(() => {
+            if (totalPayout > 0) {
+              winScore = totalPayout;
+              setStatus(`🎉 ${bonusName} 共赢 ${totalPayout} 分！可比倍或存分`, true);
+              playWinFanfare(true);
+              if (totalPayout >= 50) showBigWin(totalPayout);
+              else spawnCoins(35);
+            } else {
+              setStatus(`${bonusName} 结束，可惜未押中送灯水果！`);
+            }
+            clearBetsForNextRound();
+            spinning = false;
+            startBtn.disabled = false;
+            updateMeters();
+            saveState();
+          }, 420);
+        }
+      }, 450 + i * 480);
+    });
+  }
+
+  // Double-Up Gamble (1-7 Small, 8-14 Big, exact 50/50 = 100% fair)
+  function playGamble(guessBig) {
+    if (spinning || winScore <= 0) {
+      setStatus('需先中奖有得分，才能进行比倍猜大小！');
+      return;
+    }
+    spinning = true;
+    let ticks = 0;
+    const rollTimer = setInterval(() => {
+      gambleNum = 1 + Math.floor(Math.random() * 14);
+      gambleValEl.textContent = fmt(gambleNum, 2);
+      playTone(460 + ticks * 30, 0.04, 'square', 0.05);
+      ticks++;
+      if (ticks >= 12) {
+        clearInterval(rollTimer);
+        const finalNum = 1 + Math.floor(Math.random() * 14);
+        gambleNum = finalNum;
+        const isBig = finalNum >= 8;
+        if (isBig === guessBig) {
+          winScore *= 2;
+          setStatus(`🔥 开出 ${finalNum}（${isBig ? '大' : '小'}）比倍成功！得分翻倍至 ${winScore}！`, true);
+          playWinFanfare(winScore >= 100);
+          spawnCoins(30);
+        } else {
+          winScore = 0;
+          clearBoardHighlights();
+          setStatus(`开出 ${finalNum}（${isBig ? '大' : '小'}），比倍惜败！`);
+          playTone(220, 0.25, 'sawtooth', 0.09, 110);
+        }
+        spinning = false;
+        updateMeters();
+        saveState();
+      }
+    }, 60);
+  }
+
+  // Bind Buttons
+  $('#smCoinBtn').addEventListener('click', () => {
+    if (spinning) return;
+    credit += 50;
+    playTone(980, 0.09, 'sine', 0.09, 1480);
+    setStatus('投币成功 +50 信用分！');
+    updateMeters();
+    saveState();
+  });
+  $('#smCollectBtn').addEventListener('click', collectWin);
+  $('#smTakeBtn').addEventListener('click', takeCreditToWin);
+  startBtn.addEventListener('click', startSpin);
+  smallBtn.addEventListener('click', () => playGamble(false));
+  bigBtn.addEventListener('click', () => playGamble(true));
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊 音效开' : '🔇 音效关';
+    saveState();
+  });
+
+  // Init
+  renderChase(0, false);
+  updateMeters();
+  if (winScore > 0) {
+    setStatus(`欢迎回来！当前有未存得分 ${winScore}，可比倍或点存分`);
+  }
+})(document.getElementById('sm92-host'));
+
+</script>
+</body>
+</html>
